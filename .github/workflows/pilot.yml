@@ -1,0 +1,12 @@
+name: Pilot
+on:
+  pull_request:
+    branches: [pilot-router-base]
+  merge_group:
+    types: [checks_requested]
+    branches: [pilot-router-base]
+permissions: {}
+jobs:
+  ci:
+    name: CI
+    uses: Achrobat/Test-Repo-4-Public/.github/workflows/router.yml@pilot-router-v1
