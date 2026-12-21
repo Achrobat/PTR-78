@@ -1,0 +1,2 @@
+Synthetic routing example for PTR-78.
+Non-image routing control.
