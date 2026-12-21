@@ -4,7 +4,7 @@ on:
     branches: [parity-direct]
     paths: ['**/*.png']
   push:
-    branches: [parity-direct-push]
+    branches: [parity-direct-push-v2]
     paths: ['**/*.png']
 permissions: {}
 jobs:
@@ -12,4 +12,4 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: Achrobat/Test-Repo-4-Public/.github/workflows/optimize-images.yml@7444f09309e3200b74852083f47aced8f0a8993b
+    uses: Achrobat/Test-Repo-4-Public/.github/workflows/optimize-images.yml@a1711356594b415cca1148965942d50f77e36f0d
