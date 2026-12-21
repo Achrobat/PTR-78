@@ -1,0 +1,15 @@
+name: Optimize images
+on:
+  pull_request:
+    branches: [parity-direct]
+    paths: ['**/*.png']
+  push:
+    branches: [parity-direct-push]
+    paths: ['**/*.png']
+permissions: {}
+jobs:
+  optimize-images:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: Achrobat/Test-Repo-4-Public/.github/workflows/optimize-images.yml@7444f09309e3200b74852083f47aced8f0a8993b

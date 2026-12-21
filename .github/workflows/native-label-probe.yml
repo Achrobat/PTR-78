@@ -1,0 +1,26 @@
+name: Native label router probe
+on:
+  pull_request_target:
+    branches: [parity-routed]
+    types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
+  merge_group:
+    types: [checks_requested]
+    branches: [parity-routed]
+  workflow_run:
+    workflows: [Label Test Review Refresh]
+    types: [completed]
+    branches: [parity-labels]
+permissions: {}
+jobs:
+  route:
+    if: >-
+      github.repository == 'Achrobat/PTR-78' && github.actor == 'UltraProdigy' &&
+      (github.event_name == 'merge_group' || github.event_name == 'workflow_run' ||
+       (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'parity-labels'))
+    permissions:
+      actions: write
+      contents: read
+      issues: read
+      pull-requests: read
+      statuses: write
+    uses: Achrobat/Test-Repo-4-Public/.github/workflows/label-router.yml@7444f09309e3200b74852083f47aced8f0a8993b

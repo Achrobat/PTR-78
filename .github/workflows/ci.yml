@@ -1,0 +1,13 @@
+name: Routed CI
+on:
+  pull_request:
+    branches: [parity-routed]
+  push:
+    branches: [parity-routed-push]
+permissions: {}
+jobs:
+  route:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: Achrobat/Test-Repo-4-Public/.github/workflows/router.yml@7444f09309e3200b74852083f47aced8f0a8993b

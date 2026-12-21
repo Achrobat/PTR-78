@@ -1,0 +1,16 @@
+name: Read-only label comparison
+on:
+  pull_request:
+    branches: [parity-routed]
+    types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+permissions:
+  pull-requests: read
+jobs:
+  direct:
+    if: github.head_ref == 'parity-labels' && github.base_ref == 'parity-routed' && github.event.pull_request.head.repo.full_name == github.repository
+    uses: Achrobat/Test-Repo-4-Public/.github/workflows/policy.yml@7444f09309e3200b74852083f47aced8f0a8993b
+  nested:
+    if: github.head_ref == 'parity-labels' && github.base_ref == 'parity-routed' && github.event.pull_request.head.repo.full_name == github.repository
+    uses: Achrobat/Test-Repo-4-Public/.github/workflows/label-read.yml@7444f09309e3200b74852083f47aced8f0a8993b
