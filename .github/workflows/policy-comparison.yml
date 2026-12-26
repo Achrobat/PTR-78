@@ -9,8 +9,8 @@ permissions:
   pull-requests: read
 jobs:
   direct:
-    if: github.head_ref == 'parity-labels' && github.base_ref == 'parity-routed' && github.event.pull_request.head.repo.full_name == github.repository
-    uses: Achrobat/Test-Repo-4-Public/.github/workflows/policy.yml@7444f09309e3200b74852083f47aced8f0a8993b
+    if: github.event.pull_request.head.ref == 'parity-labels' && github.event.pull_request.base.ref == 'parity-routed' && github.event.pull_request.head.repo.full_name == github.repository
+    uses: Achrobat/Test-Repo-4-Public/.github/workflows/policy.yml@a1f4f8d7f947b14acf6b73eda0a14f011cd0c48d
   nested:
-    if: github.head_ref == 'parity-labels' && github.base_ref == 'parity-routed' && github.event.pull_request.head.repo.full_name == github.repository
-    uses: Achrobat/Test-Repo-4-Public/.github/workflows/label-read.yml@7444f09309e3200b74852083f47aced8f0a8993b
+    if: github.event.pull_request.head.ref == 'parity-labels' && github.event.pull_request.base.ref == 'parity-routed' && github.event.pull_request.head.repo.full_name == github.repository
+    uses: Achrobat/Test-Repo-4-Public/.github/workflows/label-read.yml@a1f4f8d7f947b14acf6b73eda0a14f011cd0c48d
